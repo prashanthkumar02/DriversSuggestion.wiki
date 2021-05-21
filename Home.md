@@ -16,7 +16,7 @@
 ```
    git clone https://github.com/prashanthkumar02/DriversSuggestion.git
 ```
-  * Open the command-line runner where you downloaded the project, use the following command to build a package (if somehow failed to build the package using the second command, _this happens mainly in failure running the test cases, further information is explained in the **known problems** section_)
+  * Open the command-line runner where you downloaded the project, and use the following command to build a package (if somehow failed to build the package use the second command, _this happens mainly in failure running the test cases, further information is explained in the **known problems** section_)
 ```
    mvn clean package
    mvn clean package -DskipTests
@@ -37,7 +37,12 @@
     * /postDriversData
     * /postStoresData
     * /putStoresData
+
+ * /fetchNearestDrivers:
+   * This endpoint takes two params _storeID_, _numOfDrivers_ and returns the _numOfDrivers_ closest drivers to the given _storeID_
+   * Case 1:
+     * 
 ***
 ### Known problems
 ***
-### Known problems
+### Obstacles faced
