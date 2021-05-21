@@ -40,8 +40,17 @@
 
  * /fetchNearestDrivers:
    * This endpoint takes two params _storeID_, _numOfDrivers_ and returns the _numOfDrivers_ closest drivers to the given _storeID_
-   * Case 1:
-     * 
+   * Tyepes of cases:
+     
+        |_storeID_|_numOfDrivers_|status|message|
+        |--------|--------------|-------|--------|
+        |Valid value exists in database|Valid value greater than zero|200|Retrieved data|
+        |Null/Empty|Null/Empty|400|Appropriate message with field null/empty
+        |Type mismatch|Type Mismatch|400|Appropriate message with field type mismatch
+        |Valid value|value less than zero|400|_numOfDrivers_ cannot be less than zero         
+        |Value not found in database|value greater than zero|404|No data found message will be displayed
+    
+ * /postDriversData
 ***
 ### Known problems
 ***
