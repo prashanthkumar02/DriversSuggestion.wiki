@@ -1,14 +1,14 @@
 # Driver Suggestion Microservice
 
 ## Contents:
-  * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki/_new#download-and-setup) 
-  * [Features of the application]()
-  * [Known problems]()
-  * [Obstacles faced]()
+  * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki#download-and-setup) 
+  * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Features-of-the-application)
+  * [Known problems](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Known-problems)
+  * [Obstacles faced](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Obstacles-faced)
 ***
 
 ### Download and Setup
-  * Firstly, download all the pre-required softwares (links are provided on the Readme page)
+  * Firstly, download all the pre-required software (links are provided on the Readme page)
     * Maven
     * Docker Compose
     * JDK 8 or above
@@ -21,5 +21,23 @@
    mvn clean package
    mvn clean package -DskipTests
 ```
-
+  * Once the package is created run the following command to bring the services up and running, services used
+    * Zookeeper
+    * Kafka
+    * MySQL
+    * Spring boot Microservice
+```
+   docker-compose up
+```
+  * Go to the following link once all the services are up, [Swagger](http://localhost:9080/swagger-ui/#/)
 ***
+### Features of the application
+  * This microservice offers four endpoints working each independently
+    * /fetchNearestDrivers
+    * /postDriversData
+    * /postStoresData
+    * /putStoresData
+***
+### Known problems
+***
+### Known problems
