@@ -4,7 +4,6 @@
   * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki#download-and-setup) 
   * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Features-of-the-application)
   * [Known problems](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Known-problems)
-  * [Obstacles faced](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Obstacles-faced)
 ***
 
 ### Download and Setup
@@ -53,5 +52,9 @@
  * /postDriversData
 ***
 ### Known problems
-***
-### Obstacles faced
+* Test case failure - this happens when the Zookeeper and Kafka are down, try to bring up these services and run the maven command.
+ * Database allocation - sometimes while using the docker-compose command the database might not be allocated correctly to its port, please retry to run the below commands
+```
+   docker-compose build
+   docker-compose up
+```
