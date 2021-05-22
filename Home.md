@@ -3,6 +3,7 @@
 ## Contents:
   * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki#download-and-setup) 
   * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Features-of-the-application)
+  * [Validations](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Validations)
   * [Known problems](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Known-problems)
 ***
 
@@ -44,10 +45,10 @@
         |_storeID_|_numOfDrivers_|status|message|
         |--------|--------------|-------|--------|
         |Valid value exists in database|Valid value greater than zero|200|Retrieved data|
-        |Null/Empty|Null/Empty|400|Appropriate message with field null/empty
-        |Type mismatch|Type Mismatch|400|Appropriate message with field type mismatch
-        |Valid value|value less than zero|400|_numOfDrivers_ cannot be less than zero         
-        |Value not found in database|value greater than zero|404|No data found message will be displayed
+        |Null/Empty|Null/Empty|400|Appropriate message with field null/empty|
+        |Type mismatch|Type Mismatch|400|Appropriate message with field type mismatch|
+        |Valid value|value less than zero|400|_numOfDrivers_ cannot be less than zero|        
+        |Value not found in database|value greater than zero|404|No data found message will be displayed|
     
  * /postDriversData
    * This endpoint takes a list of driver's data, _driverID_, _latitude_, and _longitude and inserts these records into the database, by using Kafka, in following conditions and returns a success/failure message with appropriate status.
@@ -62,7 +63,7 @@
      |----|------|
      |All valid records are passed|200|
      |One of the records is valid|202|
-     |Improper data is passed|404|
+     |Improper data is passed (JSON errors)|400|
      |All records are invalid|406|
     
  * /postStoresData
@@ -77,10 +78,33 @@
       
       |Type|Status|
       |----|------|
+      |All records are valid and new entries|200|
+      |At least one record is Invalid (or) is not a new entry|202|
+      |Improper data is passed (JSON errors)|400|
       |All the stores exist in the database (or) if all the records are in the improper format (Missing a field)|406|
+
+ * /putStoresData
+   * Use this endpoint for any update operations, No insert operations will be performed.
+   * Endpoint takes a list of store's data, _storeID_, _latitude_, _longitude_, and performs the appropriate update operation.
+   * All field values are not mandatory.
+   * Conditions for an individual record:
+     * If the record is a new entry, an appropriate error message will be displayed.
+     * If the record exists in the database and had the same field values, an error message _'No need to update'_ will be displayed.
+     * If the record exists in the database and had a different field value(s), the data would update and sends a success message.
+   * Type of status:
+     |Type|Status|
+     |----|------|
+     |All records has different field values and exists in the database|200|
+     |Atlease one existing record has the same field value(s) or is a new entry|202|
+     |Improper data format (JSON errors)|400|
+     |All stores are new entries (or) is existed in the database having the same field values|406|
+***
+### Validations
+ * Id's (typically _storeID_, _driverID_)
+ * Double (latitude, longitude)
 ***
 ### Known problems
-* Test case failure - this happens when the Zookeeper and Kafka are down, try to bring up these services and run the maven command.
+ * Test case failure - this happens when the Zookeeper and Kafka are down, try to bring up these services and run the maven command.
  * Database allocation - sometimes while using the docker-compose command the database might not be allocated correctly to its port, please retry to run the below commands
 ```
    docker-compose build
