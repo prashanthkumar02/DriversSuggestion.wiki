@@ -125,3 +125,8 @@
    netstat -ano | findstr :<port_number> -> it will give you details of the port.
    taskkill /PID <PID_number> /F -> you can find this PID in the details of port (significantly the last column displayed is PID)    
 ```
+ * If you like to run the application locally instead of from the container please change the following configuration(s).
+   * Go to _'application.properties'_ under resource folder, and find the below property and change it.
+```
+   spring.kafka.bootstrap-servers=kafka:9092 -> spring.kafka.bootstrap-servers=localhost:9092
+```
