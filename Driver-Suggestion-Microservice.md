@@ -108,3 +108,11 @@
    docker-compose build
    docker-compose up
 ```
+ * Port in use exceptions:
+   * Open the command-line runner by using _'run as administrator'_.
+   * Follow the below commands to kill the port.
+   * Once the port is killed, try to re-run the application using docker-compose command.
+```
+   netstat -ano | findstr :<port_number> -> it will give you details of the port.
+   taskkill /PID <PID_number> /F -> you can find this PID in the details of port (significantly the last column displayed is PID)    
+```
