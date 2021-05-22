@@ -1,5 +1,3 @@
-# Driver Suggestion Microservice
-
 ## Contents:
   * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki#download-and-setup) 
   * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Features-of-the-application)
