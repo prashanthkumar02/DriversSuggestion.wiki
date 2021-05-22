@@ -30,7 +30,7 @@
   * Go to the following link once all the services are up, [Swagger](http://localhost:9080/swagger-ui/#/)
 ***
 ### Features of the application
-  * This microservice offers four endpoints working each independently
+  * This microservice offers four endpoints working each independently, these endpoints are triggered only if the data had met the validation criteria for further information visit _Validation section_.
     * /fetchNearestDrivers
     * /postDriversData
     * /postStoresData
@@ -99,7 +99,16 @@
 ***
 ### Validations
  * Id's (typically _storeID_, _driverID_)
+   * The Id given should not be either _Null_, _Empty_, or _Blank_.
+   * It will accept only alpha-numeric, with the following special characters [@_-._space_].
  * Double (latitude, longitude)
+   * Double values accepts all valid values (decimal will rounded to near 3 decimal, if given more)
+   * It won't accept either _Empty_ or _Blank_.
+   * Latitude accepts the value in the range _[-90, 90]_.
+   * Longitude accepts the value in the range _[-180.180]_.
+ * Integer (numOfDrivers)
+   * It won't accept either _Null_, _Empty_ or _Blank_.
+   * Minimum value is _one_.
 ***
 ### Known problems
  * Test case failure - this happens when the Zookeeper and Kafka are down, try to bring up these services and run the maven command.
