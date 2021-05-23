@@ -1,8 +1,8 @@
 ## Contents:
-  * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki#download-and-setup) 
-  * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Features-of-the-application)
-  * [Validations](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Validations)
-  * [Known problems](https://github.com/prashanthkumar02/DriversSuggestion/wiki#Known-problems)
+  * [Download and Setup](https://github.com/prashanthkumar02/DriversSuggestion/wiki/Driver-Suggestion-Microservice#download-and-setup) 
+  * [Features of the application](https://github.com/prashanthkumar02/DriversSuggestion/wiki/Driver-Suggestion-Microservice#Features-of-the-application)
+  * [Validations](https://github.com/prashanthkumar02/DriversSuggestion/wiki/Driver-Suggestion-Microservice#Validations)
+  * [Known problems](https://github.com/prashanthkumar02/DriversSuggestion/wiki/Driver-Suggestion-Microservice#Known-problems)
 ***
 
 ### Download and Setup
